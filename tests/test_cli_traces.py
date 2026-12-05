@@ -56,3 +56,13 @@ def test_repo_corpus_is_readable_by_the_cli(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "通过率" in out
     assert out.count("PASS") + out.count("FAIL") >= 60
+
+
+def test_empty_traces_exits_2_without_traceback(tmp_path, capsys):
+    """空文件不是「0 条全过」，也不该除零抛 traceback（Q3 边界实测）。"""
+    p = tmp_path / "empty.jsonl"
+    p.write_text("", encoding="utf-8")
+    code = main(["judge", "--traces", str(p), "--db", str(tmp_path / "c.db")])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "没有可判定的轨迹" in err

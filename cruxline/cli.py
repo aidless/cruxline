@@ -57,6 +57,10 @@ def _rubric_for(name: str):
 
 def cmd_judge(args: argparse.Namespace) -> int:
     traces = read_traces(args.traces)
+    if not traces:
+        # 空文件/空 JSON 数组不是「0 条通过」，是无法判定：除以 0 会抛 traceback。
+        print(f"没有可判定的轨迹：{args.traces}（空文件或没有记录）", file=sys.stderr)
+        return 2
     judge = Judge(rubric=_rubric_for(args.rubric), threshold=args.threshold)
     verdicts = judge.score_all(traces)
     conn = connect(args.db)

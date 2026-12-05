@@ -182,7 +182,7 @@ cruxline/
 │   ├── labels-expert.json    对应的人工标注
 │   └── README.md             逐条为什么过/不过
 ├── data/             随包示例语料
-├── tests/            89 条测试（含 CLI 真子进程）
+├── tests/            90 条测试（含 CLI 真子进程）
 ├── scripts/          把本机会话日志导成轨迹的辅助脚本
 ├── pyproject.toml
 └── LICENSE
